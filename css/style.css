@@ -1,0 +1,235 @@
+.main-container {
+    display: flex;
+    min-height: 100vh;
+    min-width: 250px;
+    align-items: center;
+    justify-content: center;
+}
+
+.candle {
+    width: 120px;
+    height: 385px;
+    position: relative;
+    display: grid;
+}
+
+.top {
+    display: flex;
+    height: 120px;
+    position: relative;
+    justify-content: center;
+}
+
+.top div{
+    position: absolute;   
+}
+
+.glow {
+    border-radius: 100%;
+    width: 70px;
+    filter: blur(35px);
+    background: #ff6000;
+    height: 130px;
+    bottom: 0;
+    z-index: 2;
+    animation: flicker_animation .1s infinite;
+}
+
+.flame {
+    bottom: 10px;
+    z-index: 3;
+    width: 18px;
+    transform-origin: bottom;
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0px -5px 7px 0px orange;
+    background: linear-gradient(white 70%, transparent);
+    animation: flame_animation 4s linear infinite, grow_flame 4s linear infinite;
+}
+
+.blue-part {
+    width: 20px;
+    height: 45px;
+    background: rgba(0, 133, 255, .7);
+    z-index: 2;
+    bottom: 5px;
+    border-radius: 50% 50% 40% 40%;
+}
+
+.thread::after,
+.blue-part::after,
+.wax::before {
+    content: '';
+    display: block;
+}
+
+.blue-part::after {
+    width: 75%;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 39%);
+    position: relative;
+    height: 70%;
+    margin: 0 auto;
+    top: 30%;
+}
+
+.thread {
+    width: 5px;
+    height: 25px;
+    margin: 0 auto;
+    border-radius: 40% 40% 0 0;
+    background: linear-gradient(#ff7800, black 40%);
+    bottom: 0;
+    z-index: 2;
+}
+
+.thread::after {
+    width: 100%;
+    height: 30%;
+    top: 70%;
+    position: absolute;
+    background: linear-gradient(0deg, #898989, #000000);
+}
+
+.wax {
+    width: 100%;
+    bottom: 15px;
+    height: 250px;
+    z-index: 1;
+    position: absolute;
+    background: linear-gradient(180deg, #a7a2a2, #212121);
+    box-shadow: inset 20px -30px 50px 0 rgba(0, 0, 0, 0.4), inset -20px 0px 50px 0 rgba(0, 0, 0, 0.4);
+}
+
+.wax::before {
+    width: 100%;
+    height: 10%;
+    bottom: 95%;
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(#d1c3ac, #6f6f6f 46%, #817e7c 67%);
+}
+
+.candle-bottom {
+    bottom: 0;
+    position: absolute;
+    justify-self: center;
+    height: 30px;
+    width: 150px;
+    border-radius: 50%;
+    background: radial-gradient(#121212, #101010);
+}
+
+@keyframes flicker_animation {
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes flame_animation {
+
+    0%,
+    100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+
+    }
+}
+
+@keyframes grow_flame {
+
+    0%,
+    100% {
+        height: 85%;
+    }
+
+    50% {
+        height: 100%;
+    }
+
+}
+
+
+button{
+    height: 100px;
+    width: 200px;
+    background-color: rgba(47, 47, 243, 0.589);
+    margin: 20px auto auto auto;
+    align-items: center;
+    color: white;
+    font-size: large;
+    font-weight: bold;
+}
+button:hover{
+    background-color: rgba(47, 47, 243, 0.408) ;
+
+
+}
+
+
+
+
+.candle.off .glow,
+.candle.off .flame,
+.candle.off .blue-part {
+  display: none;
+}
+
+
+.candle.off .flame {
+    animation: none;
+}
+
+
+
+
+
+/* ---------- Snowfall overlay ---------- */
+.snow{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;   /* so you can still click the button */
+  overflow: hidden;
+  z-index: 999;           /* above everything */
+}
+
+.snow span{
+  position: absolute;
+  top: -10vh;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  filter: blur(0.2px);
+  animation: snow-fall linear infinite;
+  opacity: 0.9;
+}
+
+/* Different sizes/speeds/positions for variety */
+.snow span:nth-child(1)  { left: 5%;  width: 3px; height: 3px; animation-duration: 9s;  animation-delay: -2s; }
+.snow span:nth-child(2)  { left: 10%; width: 6px; height: 6px; animation-duration: 12s; animation-delay: -8s; }
+.snow span:nth-child(3)  { left: 18%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: -4s; }
+.snow span:nth-child(4)  { left: 26%; width: 7px; height: 7px; animation-duration: 14s; animation-delay: -10s; }
+.snow span:nth-child(5)  { left: 34%; width: 3px; height: 3px; animation-duration: 11s; animation-delay: -6s; }
+.snow span:nth-child(6)  { left: 40%; width: 5px; height: 5px; animation-duration: 13s; animation-delay: -9s; }
+.snow span:nth-child(7)  { left: 47%; width: 8px; height: 8px; animation-duration: 16s; animation-delay: -12s; opacity: 0.7; }
+.snow span:nth-child(8)  { left: 55%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: -1s; }
+.snow span:nth-child(9)  { left: 62%; width: 6px; height: 6px; animation-duration: 15s; animation-delay: -11s; opacity: 0.75; }
+.snow span:nth-child(10) { left: 70%; width: 3px; height: 3px; animation-duration: 9s;  animation-delay: -5s; }
+.snow span:nth-child(11) { left: 74%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: -7s; }
+.snow span:nth-child(12) { left: 78%; width: 7px; height: 7px; animation-duration: 18s; animation-delay: -13s; opacity: 0.65; }
+.snow span:nth-child(13) { left: 83%; width: 4px; height: 4px; animation-duration: 11s; animation-delay: -3s; }
+.snow span:nth-child(14) { left: 88%; width: 6px; height: 6px; animation-duration: 14s; animation-delay: -9s; }
+.snow span:nth-child(15) { left: 92%; width: 3px; height: 3px; animation-duration: 10s; animation-delay: -6s; }
+.snow span:nth-child(16) { left: 96%; width: 5px; height: 5px; animation-duration: 13s; animation-delay: -2s; }
+.snow span:nth-child(17) { left: 15%; width: 8px; height: 8px; animation-duration: 20s; animation-delay: -15s; opacity: 0.6; }
+.snow span:nth-child(18) { left: 50%; width: 2px; height: 2px; animation-duration: 8s;  animation-delay: -4s; opacity: 0.85; }
+.snow span:nth-child(19) { left: 66%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: -10s; }
+.snow span:nth-child(20) { left: 30%; width: 6px; height: 6px; animation-duration: 17s; animation-delay: -14s; opacity: 0.7; }
+
+@keyframes snow-fall{
+  0%   { transform: translateY(0) translateX(0); }
+  100% { transform: translateY(115vh) translateX(40px); }
+}
